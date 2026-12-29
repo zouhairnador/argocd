@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:type" content="article">
+<style>
+:root{--navy:#17365d;--blue:#1f6fae;--orange:#d9531e;--green:#1c8a4b;--line:#d5dde6;--soft:#f3f7fb;--ink:#1d2630}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Segoe UI",Calibri,Carlito,Arial,sans-serif}
+a{color:var(--blue)}
+header{background:var(--navy);color:#fff;border-bottom:5px solid var(--orange)}
+header div{max-width:1340px;margin:0 auto;padding:44px 28px 38px}
+header h1{font-size:2.3rem;line-height:1.2;margin:0 0 .35em;max-width:22em}
+header p{margin:0;max-width:44em;color:#d6e3f1;font-size:1.1rem}
+.wrap{max-width:1340px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:30px 0;font-size:.92rem;line-height:1.35}
+nav b{display:block;margin-bottom:8px;color:var(--navy)}
+nav a{display:block;padding:6px 10px;color:#46566a;text-decoration:none;border-left:3px solid var(--line)}
+nav a:hover{background:var(--soft)}
+nav a.on{color:var(--orange);border-color:var(--orange);font-weight:600}
+main{padding:14px 0 70px;min-width:0}
+h2,h3{line-height:1.25;color:var(--navy);scroll-margin-top:18px}
+h2{font-size:1.7rem;margin:2.3em 0 .7em;padding-bottom:.3em;border-bottom:2px solid var(--line)}
+main>h2:first-child{margin-top:.8em}
+h3{font-size:1.28rem;margin:1.9em 0 .5em;color:var(--blue)}
+main>p,main>ul,main>ol{max-width:52em}
+.step{margin-top:2em;font-size:1.05rem}
+.st{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:.85rem;padding:2px 10px;border-radius:4px;margin-right:6px;white-space:nowrap}
+.see{color:#14653a}
+.see strong{color:var(--green)}
+.call{padding:12px 16px;border-left:5px solid var(--blue);background:var(--soft)}
+.call.warn{border-color:#c62828;background:#fdf1f0}
+.call.key{border-color:var(--green);background:#eef8f2}
+.shot{margin:1.1em 0 1.8em}
+.shot.narrow{max-width:760px}
+.shot a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5a6877;margin-top:6px}
+.tw{overflow-x:auto;margin:1.1em 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th{background:var(--navy);color:#fff;text-align:left}
+th,td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+td:first-child{background:var(--soft)}
+code{font-family:Consolas,"DejaVu Sans Mono","Courier New",monospace;font-size:.92em;background:#edf1f5;padding:1px 5px;border-radius:3px}
+.box{position:relative;margin:1em 0}
+pre{margin:0;background:#1d212e;color:#eef1f6;padding:15px 84px 15px 18px;border-radius:6px;overflow-x:auto;line-height:1.5;font-size:15.5px}
+pre code{background:none;padding:0;font-size:inherit}
+.box button{position:absolute;top:9px;right:9px;font:600 13px "Segoe UI",Arial,sans-serif;color:#eef1f6;background:#3a4157;border:0;border-radius:4px;padding:5px 11px;cursor:pointer}
+.box button:hover{background:#525b78}
+dialog{border:0;padding:0;background:#fff;width:97vw;max-width:97vw;max-height:96vh;overflow:auto}
+dialog::backdrop{background:rgba(10,18,30,.85)}
+dialog img{display:block;width:100%;height:auto;cursor:zoom-out}
+dialog img.tall{width:auto;max-width:100%;height:94vh;margin:auto}
+footer{border-top:1px solid var(--line);padding:26px 28px 46px;text-align:center;color:#5a6877;font-size:.95rem}
+footer a{margin:0 10px}
+@media(max-width:980px){.wrap{display:block;padding:0 18px}nav{position:static;max-height:none;padding:20px 0 0}header div{padding:30px 18px}header h1{font-size:1.7rem}h2{font-size:1.4rem}td,th{min-width:120px}}
+</style>
+</head>
+<body>
+<header><div><h1>{{ page.title }}</h1><p>{{ page.description }}</p></div></header>
+<div class="wrap">
+<nav aria-label="Contents"><b>Contents</b></nav>
+<main>
+{{ content }}
+</main>
+</div>
+<footer>More guides: <a href="https://zouhairnador.github.io/AWS-Terraform/">Kubernetes on AWS with Terraform</a><a href="https://zouhairnador.github.io/VCF9/">VCF 9 Transit Gateway</a></footer>
+<dialog aria-label="Enlarged picture"><img alt=""></dialog>
+<script>
+(function(){
+var D=document,all=function(s){return [].slice.call(D.querySelectorAll(s))},nav=D.querySelector('nav');
+all('main table').forEach(function(t){var d=D.createElement('div');d.className='tw';t.parentNode.insertBefore(d,t);d.appendChild(t)});
+all('main pre').forEach(function(p){var d=D.createElement('div'),b=D.createElement('button');d.className='box';b.type='button';b.textContent='Copy';p.parentNode.insertBefore(d,p);d.appendChild(p);d.appendChild(b);
+b.onclick=function(){navigator.clipboard.writeText(p.textContent.replace(/\n$/,'')).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}});
+var hs=all('main h2'),ls=hs.map(function(h){var a=D.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;nav.appendChild(a);return a});
+function spy(){var i=0;hs.forEach(function(h,k){if(h.getBoundingClientRect().top<140)i=k});ls.forEach(function(a,k){a.classList.toggle('on',k===i)})}
+addEventListener('scroll',spy,{passive:true});spy();
+var g=D.querySelector('dialog'),im=g.querySelector('img');
+all('.shot a').forEach(function(a){a.onclick=function(e){if(!g.showModal||e.ctrlKey||e.metaKey)return;e.preventDefault();var s=a.querySelector('img');im.src=a.href;im.alt=s.alt;im.className=s.width/s.height<1.7?'tall':'';g.showModal()}});
+g.onclick=function(){g.close()};
+})();
+</script>
+</body></html>
